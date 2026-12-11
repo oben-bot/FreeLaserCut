@@ -1,0 +1,30 @@
+name: Windows installer (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - name: Install NSIS
+        run: choco install nsis -y
+      - name: Prepare Windows installer files
+        run: python build/prepara_installer.py
+      - name: Compile installer
+        shell: pwsh
+        run: |
+          $version = python -c "from freelasercut import __version__; print(__version__)"
+          makensis "-DVER=$version" build/installer.nsi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FreeLaserCut-Windows-Setup
+          path: build/*-Setup.exe
+          if-no-files-found: error

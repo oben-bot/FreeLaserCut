@@ -396,7 +396,7 @@ class _Italiano:
 
 
 IT = Lingua("it", _Italiano)
-LINGUE = ("it", "en", "de")  # le lingue che Lucio parla (0.23.9: tedesco)
+LINGUE = ("it", "en", "de", "es")  # le lingue che Lucio parla
 _LINGUE = {"it": IT}
 
 

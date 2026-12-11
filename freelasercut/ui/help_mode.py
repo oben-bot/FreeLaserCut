@@ -177,7 +177,8 @@ class HelpMode(QObject):
             if a is None or a.menu() is None:
                 return None
             opts = [(_clean(x.text()), x.statusTip() or "") for x in a.menu().actions() if not x.isSeparator()]
-            return (f"Menu {_clean(a.text())}", tr("Clic per aprirlo; passa sulle voci per leggerne la descrizione."),
+            return (tr("Menu {0}", _clean(a.text())),
+                    tr("Clic per aprirlo; passa sulle voci per leggerne la descrizione."),
                     opts, "", "")
         # celle e intestazioni di tabelle, liste, tendine aperte
         view = w.parentWidget() if w.parentWidget() is not None and isinstance(w.parentWidget(), QAbstractItemView) else None
@@ -294,7 +295,7 @@ class HelpMode(QObject):
         tip = model.headerData(sec, hv.orientation(), Qt.ToolTipRole) if model else ""
         if entry:
             return entry[0], entry[1], list(entry[2] or []), "", ""
-        return (f"Colonna «{text}»", tip if isinstance(tip, str) else "", [], "", "") if text else None
+        return (tr("Colonna «{0}»", text), tip if isinstance(tip, str) else "", [], "", "") if text else None
 
     def _item_view(self, view, gpos):
         idx = view.indexAt(view.viewport().mapFromGlobal(gpos))
@@ -328,11 +329,11 @@ class HelpMode(QObject):
         if body:
             h += f"<div style='margin-top:3px'>{body if '<br>' in body else html.escape(body)}</div>"
         if opts:
-            h += "<div style='margin-top:5px; font-weight:600'>Opzioni</div><ul style='margin:2px 0 0 -18px'>"
+            h += f"<div style='margin-top:5px; font-weight:600'>{tr('Opzioni')}</div><ul style='margin:2px 0 0 -18px'>"
             for name, desc in opts[:24]:
                 h += f"<li><b>{html.escape(name)}</b>" + (f" — {html.escape(desc)}" if desc else "") + "</li>"
             h += "</ul>"
         if value:
-            h += f"<div style='margin-top:4px; color:{muted}'>Adesso: {html.escape(value)}</div>"
+            h += f"<div style='margin-top:4px; color:{muted}'>{tr('Adesso: {0}', html.escape(value))}</div>"
         h += tr("<div style='margin-top:6px; color:{0}; font-size:7.5pt'>Guida attiva · Esc per uscire</div>", muted)
         return fontscale.css(h)
