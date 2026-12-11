@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -28,3 +28,10 @@ jobs:
           name: FreeLaserCut-Windows-Setup
           path: build/*-Setup.exe
           if-no-files-found: error
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-es
+          name: v1.0.0-es
+          files: build/*-Setup.exe
+          fail_on_unmatched_files: true
