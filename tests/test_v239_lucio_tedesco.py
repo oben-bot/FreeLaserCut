@@ -247,7 +247,7 @@ check("D3 la scheda della guida in tedesco dice che Lucio parla tedesco", "Deuts
 
 # ------------------------------------------------------------------ E. le altre lingue
 print("E. Nelle lingue che Lucio non parla")
-for lingua in ("es", "fr", "pt"):
+for lingua in ("fr", "pt"):
     i18n.set_language(lingua)
     w = avvia()
     check(f"E1 [{lingua}] niente Lucio", w.lucio is None and "lucio" not in w.acts)

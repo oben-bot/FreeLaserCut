@@ -125,7 +125,7 @@ from freelasercut.ui import main_window as mw  # noqa: E402
 mw.apply_look(app)
 FRASE = "Lucio è un assistente automatico: risponde dalle schede di FreeLaserCut, non è una persona."
 attese = {"it": ("assistente automatico", "non è una persona"), "en": ("automated assistant", "not a person"),
-          "de": ("automatischer Assistent", "kein Mensch")}
+          "de": ("automatischer Assistent", "kein Mensch"), "es": ("asistente automático", "no es una persona")}
 w = mw.build_main_window()
 w.resize(1300, 850)
 w.show()

@@ -149,8 +149,8 @@ else:
     check("A9 le battute sono tante quante in italiano, e nessuna offende chi scrive",
           not [a for g in (schede_en.APERTURE_SFOGO, schede_en.APERTURE_NON_SO, schede_en.APERTURE_FORSE) for a in g
                if any(b in a.lower() for b in ("stupid", "idiot", "fool", "your fault", "dumb"))])
-check("A10 il motore dichiara le lingue di Lucio e l'interfaccia le stesse (0.23.9: anche il tedesco)",
-      motore.LINGUE == ("it", "en", "de") == lucio_ui.LINGUE)
+check("A10 il motore e l'interfaccia dichiarano le quattro lingue di Lucio",
+      motore.LINGUE == ("it", "en", "de", "es") == lucio_ui.LINGUE)
 radici = {p: schede_en.radice(p) for p in ("engraving", "engraved", "engraves", "engrave", "cutting", "cuts", "speed",
                                             "passes", "glasses", "copies", "lines", "moving")}
 check("A11 le parole inglesi si riducono alla radice (engraving = engraved = engrave, cutting = cut, speed resta)",
@@ -366,17 +366,20 @@ nude = [x for x in nude if not any(d and x in d for d in doc) and not any(x in t
 check("D3 nell'interfaccia di Lucio non restano frasi italiane scritte fuori da _f() e da tr()", not nude, nude[:5])
 src_help = open(os.path.join(ROOT, "freelasercut", "ui", "help_texts.py"), encoding="utf-8").read()
 check("D4 la scheda della guida (testo italiano) dice in quali lingue c'è Lucio",
-      "Per ora c'è in italiano, in inglese e in tedesco." in src_help and "Per ora c'è solo in italiano" not in src_help)
+      "Per ora c'è in italiano, in inglese, in tedesco e in spagnolo." in src_help
+      and "Per ora c'è solo in italiano" not in src_help)
 for lingua in ("en", "es", "fr", "pt", "de"):
     d = EN if lingua == "en" else json.load(open(os.path.join(ROOT, "freelasercut", "locale", lingua + ".json"),
                                                  encoding="utf-8"))
     chiavi = [k for k in d if k.startswith("Lucio è l'assistente di FreeLaserCut")]
     t = d[chiavi[0]] if len(chiavi) == 1 else ""
     check(f"D5 [{lingua}] la scheda della guida è tradotta e non dice più «solo in italiano»",
-          len(chiavi) == 1 and chiavi[0].endswith("Per ora c'è in italiano, in inglese e in tedesco.") and t and t != chiavi[0]
+          len(chiavi) == 1 and chiavi[0].endswith("Per ora c'è in italiano, in inglese, in tedesco e in spagnolo.")
+          and t and t != chiavi[0]
           and not re.search(r"only speaks Italian|solo habla italiano|qu'italien|só fala italiano|nur Italienisch", t)
           and re.search(r"English|inglés|anglais|inglês|Englisch", t), t[-60:])
-check("D6 con l'interfaccia in inglese la scheda della guida è quella inglese", "Italian, English and German" in HELP["lucio"][1])
+check("D6 con l'interfaccia in inglese la scheda della guida è quella inglese",
+      "Italian, English, German and Spanish" in HELP["lucio"][1])
 
 # ------------------------------------------------------------------ E. italiano com'era, altre lingue senza Lucio
 print("E. L'italiano è rimasto com'era; nelle altre lingue Lucio non c'è")
@@ -388,7 +391,8 @@ check("E1 senza indicare la lingua il motore è quello italiano di sempre",
 mi.prima = None
 check("E2 in italiano risponde come prima", mi.rispondi("come metto il livello di taglio per ultimo")[1][0]["id"]
       == "ordine_livelli" and "collegato" in (motore.controlla({"collegato": False}) or ""))
-check("E3 una lingua che Lucio non parla ricade sull'italiano, senza errori", motore.lingua("es") is motore.IT)
+check("E3 lo spagnolo carica il suo archivio, senza ricadere sull'italiano",
+      motore.lingua("es").codice == "es" and motore.lingua("es").frasi)
 i18n.set_language("it")
 w = avvia()
 L = w.lucio
@@ -399,7 +403,7 @@ check("E4 con l'interfaccia in italiano il pannello è in italiano (saluto, Chie
       L is not None and "Buongiorno. Sono Lucio" in scritte and "IN PROVA" not in scritte
       and L.pannello.b_chiedi.text() == "Chiedi" and L._pronto().L.codice == "it", scritte[:120])
 chiudi(w)
-for lingua in ("es", "fr", "pt"):  # 0.23.9: in tedesco Lucio c'è (test_v239_lucio_tedesco)
+for lingua in ("fr", "pt"):  # Lucio è disponibile in italiano, inglese, tedesco e spagnolo
     i18n.set_language(lingua)
     w = avvia()
     check(f"E5 [{lingua}] niente Lucio", w.lucio is None and "lucio" not in w.acts)

@@ -3,7 +3,8 @@
 
 Idea di Ale (28/11/2026): un personaggio, la testa laser del logo con monocolo e papillon, che trova la risposta in
 fretta, con un po' di ironia all'inglese, e che vola a mostrare il comando. Regole:
-- solo con l'interfaccia in italiano, inglese o tedesco (le lingue in cui sono scritte le risposte: lucio/schede_*.py);
+- solo con l'interfaccia in italiano, inglese, tedesco o spagnolo (le lingue in cui sono scritte le risposte:
+  lucio/schede_*.py);
 - si può spegnere: Impostazioni → Assistente Lucio → Acceso / Senza voli / Spento. Spento = niente pulsante e il
   motore non viene nemmeno caricato;
 - non inventa: sceglie fra risposte scritte e controllate (lucio/motore.py); se non è sicuro propone, se non sa lo dice;
@@ -36,7 +37,7 @@ QPushButton#lucioScelta { text-align: left; padding: 5px 9px; }
 """ % {"a": ARANCIO}
 
 
-LINGUE = ("it", "en", "de")  # le lingue in cui Lucio risponde (motore.LINGUE)
+LINGUE = ("it", "en", "de", "es")  # le lingue in cui Lucio risponde (motore.LINGUE)
 
 
 def disponibile():
